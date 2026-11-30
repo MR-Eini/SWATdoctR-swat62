@@ -22,6 +22,9 @@
 #' @param keep_folder Keep this run's directory under `.run_verify` when TRUE.
 #'   Each call uses a fresh directory. When FALSE (the default), the run and
 #'   its empty `.run_verify` parent are removed even if verification fails.
+#' @param hru_ids Optional positive integers selecting rows of daily HRU
+#'   plant-weather output when 'plt' is requested. NULL reads all HRUs. SWAT+
+#'   still writes the full daily report in the temporary run directory.
 #'
 #' @return Returns the simulation results for the defined output variables as a
 #'   list of tibbles.
@@ -35,13 +38,14 @@
 run_swat_verification <- function(project_path, outputs = c('wb', 'mgt', 'plt'),
                                   start_date = NULL, end_date = NULL,
                                   years_skip = NULL, nostress = 1,
-                                  keep_folder = FALSE) {
+                                  keep_folder = FALSE, hru_ids = NULL) {
 
   # Check settings before starting to set up '.model_run'
   ## General function input checks
   stopifnot(is.character(project_path))
   stopifnot(all(outputs %in% c('wb', 'mgt', 'plt')))
   stopifnot(is.logical(keep_folder))
+  check_verification_hru_ids(hru_ids, outputs)
 
   run_path <- build_model_run(project_path, '/.run_verify')
   if (!keep_folder) {
@@ -66,7 +70,7 @@ run_swat_verification <- function(project_path, outputs = c('wb', 'mgt', 'plt'),
     err_msg <- c(paste('SWAT exit status:', msg$status), 'Last output:', out_msg, 'Error:', err_msg)
     model_output <- err_msg
   } else {
-    model_output <- read_swat_verification(run_path, outputs)
+    model_output <- read_swat_verification(run_path, outputs, hru_ids = hru_ids)
   }
 
   if (keep_folder) attr(model_output, "run_path") <- run_path
@@ -83,17 +87,22 @@ run_swat_verification <- function(project_path, outputs = c('wb', 'mgt', 'plt'),
 #' plant diagnostics; reading outputs alone does not certify model completion.
 #' @param run_path Directory containing the existing SWAT+ outputs and inputs.
 #' @param outputs Verification groups to read: `wb`, `mgt`, and/or `plt`.
+#' @param hru_ids Optional positive integers selecting rows of the daily
+#'   HRU plant-weather output. NULL reads all HRUs.
 #' @return The same list of verification tibbles as a successful
 #'   [run_swat_verification()] call.
 #' @export
-read_swat_verification <- function(run_path, outputs = c("wb", "mgt", "plt")) {
+read_swat_verification <- function(run_path, outputs = c("wb", "mgt", "plt"), hru_ids = NULL) {
   stopifnot(is.character(run_path), length(run_path) == 1L,
             !is.na(run_path), dir.exists(run_path),
             is.character(outputs), all(outputs %in% c("wb", "mgt", "plt")))
+  check_verification_hru_ids(hru_ids, outputs)
   assert_resolved_plants(run_path)
   model_output <- list()
   if ('plt' %in% outputs) {
-    model_output$hru_pw_day <- read_tbl('hru_pw_day.txt', run_path, 3) %>% lwr
+    model_output$hru_pw_day <- SWATreadR::read_swat_output(
+      file.path(run_path, 'hru_pw_day.txt'), hru_ids = hru_ids
+    ) %>% lwr
   }
   if ('wb' %in% outputs) {
     model_output$basin_wb_day  <- read_tbl('basin_wb_day.txt', run_path, 3) %>% lwr
@@ -122,6 +131,15 @@ read_swat_verification <- function(run_path, outputs = c("wb", "mgt", "plt")) {
       select(id, topo, hydro, soil, lu_mgt, plnt_com, mgt, tile)
   }
   return(model_output)
+}
+
+check_verification_hru_ids <- function(hru_ids, outputs) {
+  if (is.null(hru_ids)) return(invisible(NULL))
+  if (!'plt' %in% outputs || !is.numeric(hru_ids) || !length(hru_ids) ||
+      any(!is.finite(hru_ids) | hru_ids < 1 | hru_ids != floor(hru_ids))) {
+    stop("hru_ids must be positive integers and require the 'plt' output group.",
+         call. = FALSE)
+  }
 }
 
 # Remove a verification run and its parent when no other run is present.

@@ -26,3 +26,20 @@ test_that("non-output tables use explicit whitespace and preserve duplicate head
   expect_equal(names(x), c("id", "name1", "name2"))
   expect_equal(x$name1, c('crop"name', "second"))
 })
+test_that("saved verification can read only the requested plant-weather HRUs", {
+  folder <- tempfile()
+  dir.create(folder)
+  on.exit(unlink(folder, recursive = TRUE))
+  row <- function(unit) {
+    paste0(paste(sprintf("%6d", c(1L, 1L, 1L, 2020L)), collapse = ""),
+           sprintf("%8d%8d  hru%d", unit, 0L, unit))
+  }
+  writeLines(c("fixture", "jday mon day yr unit gis_id name", "units",
+               row(1L), row(2L), row(1L)), file.path(folder, "hru_pw_day.txt"))
+  all_hrus <- read_swat_verification(folder, "plt")$hru_pw_day
+  selected <- read_swat_verification(folder, "plt", hru_ids = 1L)$hru_pw_day
+  expect_equal(selected, all_hrus[all_hrus$unit == 1L, ])
+  expect_error(read_swat_verification(folder, "wb", hru_ids = 1L), "require the 'plt'")
+  expect_error(run_swat_verification(folder, "plt", hru_ids = "1"), "positive integers")
+  expect_false(dir.exists(file.path(folder, ".run_verify")))
+})

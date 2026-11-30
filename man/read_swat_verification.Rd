@@ -4,11 +4,14 @@
 \alias{read_swat_verification}
 \title{Read outputs from an existing SWAT+ verification run}
 \usage{
-read_swat_verification(run_path, outputs = c("wb", "mgt", "plt"))
+read_swat_verification(run_path, outputs = c("wb", "mgt", "plt"), hru_ids = NULL)
 }
 \arguments{
 \item{run_path}{Directory containing the existing SWAT+ outputs and inputs.}
 \item{outputs}{Verification groups to read: \code{wb}, \code{mgt}, and/or \code{plt}.}
+
+\item{hru_ids}{Optional positive integers selecting rows of the daily
+HRU plant-weather output. NULL reads all HRUs.}
 }
 \value{
 The same list of verification tibbles as a successful

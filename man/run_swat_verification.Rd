@@ -11,7 +11,8 @@ run_swat_verification(
   end_date = NULL,
   years_skip = NULL,
   nostress = 1,
-  keep_folder = FALSE
+  keep_folder = FALSE,
+  hru_ids = NULL
 )
 }
 \arguments{
@@ -40,6 +41,10 @@ to deactivate nutrient plant stress while retaining other stresses.}
 \item{keep_folder}{Keep this run's directory under \code{.run_verify} when TRUE.
 Each call uses a fresh directory. When FALSE (the default), the run and
 its empty \code{.run_verify} parent are removed even if verification fails.}
+
+\item{hru_ids}{Optional positive integers selecting rows of daily HRU
+plant-weather output when 'plt' is requested. NULL reads all HRUs. SWAT+
+still writes the full daily report in the temporary run directory.}
 }
 \value{
 Returns the simulation results for the defined output variables as a
