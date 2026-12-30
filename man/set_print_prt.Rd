@@ -4,7 +4,14 @@
 \alias{set_print_prt}
 \title{Read and set SWAT+ print.prt file}
 \usage{
-set_print_prt(project_path, run_path, outputs, years_skip)
+set_print_prt(
+  project_path,
+  run_path,
+  outputs,
+  years_skip,
+  start_date = NULL,
+  end_date = NULL
+)
 }
 \arguments{
 \item{project_path}{Path to the SWAT project folder (i.e. TxtInOut)}
@@ -17,6 +24,9 @@ verification steps that should be performed on the outputs.}
 
 \item{years_skip}{(optional) Integer value to define the number of
 simulation years that are skipped before writing SWAT model outputs.}
+
+\item{start_date, end_date}{(optional) Simulation period. If both are
+provided, they are also written as print period.}
 }
 \description{
 Read the SWAT+ \code{print.prt} file, update it according to the requested

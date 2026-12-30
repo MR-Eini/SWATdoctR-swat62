@@ -31,12 +31,16 @@ build_model_run <- function(project_path, folder_name) {
 #'   verification steps that should be performed on the outputs.
 #' @param years_skip (optional) Integer value to define the number of
 #'   simulation years that are skipped before writing SWAT model outputs.
+#' @param start_date,end_date (optional) Simulation period. If both are
+#'   provided, they are also written as print period.
 #'
+#' @importFrom lubridate yday year ymd
 #' @importFrom readr read_lines write_lines
 #' @importFrom stringr str_replace str_sub
 #'
 #' @keywords internal
-set_print_prt <- function(project_path, run_path, outputs, years_skip) {
+set_print_prt <- function(project_path, run_path, outputs, years_skip,
+                          start_date = NULL, end_date = NULL) {
 
   print_prt <- read_lines(paste0(project_path, "/print.prt"), lazy = FALSE)
 
@@ -57,6 +61,15 @@ set_print_prt <- function(project_path, run_path, outputs, years_skip) {
       stop("years_skip must be one nonnegative integer.")
     }
     print_prt <- SWATreadR::swat_control_set(print_prt, c(nyskip = years_skip))
+  }
+  # Print period = simulation period; otherwise a period left in print.prt can
+  # exclude all or part of the requested years.
+  if (!is.null(start_date) && !is.null(end_date)) {
+    start_date <- ymd(start_date)
+    end_date   <- ymd(end_date)
+    print_prt <- SWATreadR::swat_control_set(print_prt, c(
+      day_start = yday(start_date), yrc_start = year(start_date),
+      day_end = yday(end_date), yrc_end = year(end_date)))
   }
 
   write_lines(print_prt, paste0(run_path, "/print.prt"))
