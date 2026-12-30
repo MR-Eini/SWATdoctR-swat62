@@ -41,13 +41,13 @@ Introduction to SWATdoctR
 
 # SWATdoctR
 
-[![](https://img.shields.io/badge/devel%20version-0.1.27-blue.svg)](https://github.com/biopsichas/SWATdoctR)
-[![](https://img.shields.io/github/last-commit/biopsichas/SWATdoctR.svg)](https://github.com/biopsichas/SWATdoctR/commits/green)
+[![](https://img.shields.io/badge/devel%20version-0.1.27-blue.svg)](https://github.com/swativerse/SWATdoctR)
+[![](https://img.shields.io/github/last-commit/swativerse/SWATdoctR.svg)](https://github.com/swativerse/SWATdoctR/commits/green)
 [![](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable)
 [![Project Status: Active - The project has reached a stable, usable
 state and is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
-[![](https://img.shields.io/github/languages/code-size/biopsichas/SWATdoctR.svg)](https://github.com/biopsichas/SWATdoctR)
+[![](https://img.shields.io/github/languages/code-size/swativerse/SWATdoctR.svg)](https://github.com/swativerse/SWATdoctR)
 [![License:
 MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://cran.r-project.org/web/licenses/MIT)
 [![](https://img.shields.io/badge/doi-https://doi.org/10.1016/j.envsoft.2023.105878-yellow.svg)](https://doi.org/https://doi.org/10.1016/j.envsoft.2023.105878)
@@ -70,7 +70,7 @@ intended to fill the gaps in the SWAT+ workflow alongside the main tools
 developed by [Christoph Schuerz](https://www.ufz.de/index.php?en=49467).
 Therefore, we highly recommend trying and using these tools:
 
-- [SWATprepR](https://biopsichas.github.io/SWATprepR/) - SWAT+ model
+- [SWATprepR](https://swativerse.github.io/SWATprepR/) - SWAT+ model
   input data preparation helper. The package is presented in the article
   Plunge, Szabó, et al. (2024);
 - [SWATbuildR](https://github.com/chrisschuerz/SWATbuildR) - R tool for
@@ -81,7 +81,7 @@ Therefore, we highly recommend trying and using these tools:
   running SWAT models for different parameters and scenarios. Please
   install branch names *remove_legacy*. It could be done using line like
   this `remotes::install_github("chrisschuerz/SWATrunR@remove_legacy")`
-- [SWATtunR](https://biopsichas.github.io/SWATtunR/) - R tool for soft &
+- [SWATtunR](https://swativerse.github.io/SWATtunR/) - R tool for soft &
   hard calibration, validation of SWAT+ models.
 - [SWATmeasR](https://git.ufz.de/schuerz/swatmeasr) - R tool for
   implementing Natural/Small Water Retention Measures (NSWRMs) in the
@@ -105,34 +105,33 @@ Christoph et al. (2022).
 ## Installation
 
 You can install the development version of **SWATdoctR** from
-[GitHub](https://github.com/biopsichas/SWATdoctR/).
+[GitHub](https://github.com/swativerse/SWATdoctR/).
 
 ``` r
 # If the package 'remotes' is not installed run first:
 install.packages("remotes")
 
-# The installation of `SWATprepR`.
-remotes::install_github("biopsichas/SWATdoctR")
+# The installation of `SWATdoctR`.
+remotes::install_github("swativerse/SWATdoctR")
 ```
 
 ## Getting started
 
 To get started with `SWATdoctR`, please refer to the vignettes available
 at:
-[https://biopsichas.github.io/SWATdoctR/](https://biopsichas.github.io/SWATdoctR/articles/qa.html).
+[https://swativerse.github.io/SWATdoctR/](https://swativerse.github.io/SWATdoctR/articles/qa.html).
 
 ## References
 
-<div id="refs" class="references csl-bib-body hanging-indent"
-entry-spacing="0">
+<div id="refs" class="references csl-bib-body hanging-indent">
 
 <div id="ref-optain2022" class="csl-entry">
 
-Christoph, Schürz, Čerkasova Natalja, Farkas Csilla, Nemes Attila,
-Plunge Svajunas, Strauch Michael, Szabó Brigitta, and Piniewski Mikołaj.
-2022. “<span class="nocase">SWAT+ modeling protocol for the assessment
-of water and nutrient retention measures in small agricultural
-catchments</span>.” Zenodo. <https://doi.org/10.5281/zenodo.7463395>.
+Christoph, Schürz, Čerkasova Natalja, Farkas Csilla, et al. 2022.
+*<span class="nocase">SWAT+ modeling protocol for the assessment of
+water and nutrient retention measures in small agricultural
+catchments</span>*. Version 1. Zenodo.
+<https://doi.org/10.5281/zenodo.7463395>.
 
 </div>
 

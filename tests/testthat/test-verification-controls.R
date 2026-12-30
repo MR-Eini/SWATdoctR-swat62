@@ -66,3 +66,23 @@ test_that("verification cleanup removes runs and only removes an empty parent", 
   expect_true(dir.exists(sibling))
   unlink(parent, recursive = TRUE, force = TRUE)
 })
+
+test_that("simulation dates are written as print period", {
+  path <- tempfile(); dir.create(path)
+  x <- c("fixture", "nyskip day_start yrc_start day_end yrc_end interval", "2 1 1990 1 1991 1",
+    "csvout dbout cdfout future_flag", "y y y y",
+    "soilout mgtout hydcon fdcout", "n n n n", "gwflow_out", "y",
+    "objects daily monthly yearly avann", "hru_pw n n n n")
+  writeLines(x, file.path(path, "print.prt"))
+  read <- function() SWATreadR::swat_control_get(readLines(file.path(path, "print.prt")),
+    c("nyskip", "day_start", "yrc_start", "day_end", "yrc_end", "interval"))
+
+  set_print_prt(path, path, "plt", NULL, "2010-04-10", "2012-11-01")   # days 100 and 306
+  expect_equal(unname(read()), c("2", "100", "2010", "306", "2012", "1"))
+  set_print_prt(path, path, "plt", 1, 20100101, as.Date("2010-10-31"))  # days 1 and 304
+  expect_equal(unname(read()), c("1", "1", "2010", "304", "2010", "1"))
+
+  writeLines(x, file.path(path, "print.prt"))
+  set_print_prt(path, path, "plt", NULL)                                # period unchanged
+  expect_equal(unname(read()), c("2", "1", "1990", "1", "1991", "1"))
+})
